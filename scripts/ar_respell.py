@@ -4,6 +4,10 @@
 import json, pathlib, re
 _D = json.loads((pathlib.Path(__file__).with_name("tts_respell_ar.json")).read_text(encoding="utf-8"))
 WORDS, KEEP = _D["words"], set(_D["keep_q"])
+# Palestinian vocalization hints for frequent colloquial words (TTS only): stops MSA case vowels /
+# epenthesis, e.g. كتير→كْتير (ktīr), بدي→بِدّي, هلأ→هَلَّأ. Display text is never changed.
+_VP = pathlib.Path(__file__).with_name("tts_vocal_ar.json")
+VOCAL = json.loads(_VP.read_text(encoding="utf-8")) if _VP.exists() else {}
 LET = re.compile(r"[\u0621-\u064a\u064b-\u0652\u0670]+")
 DIA = re.compile(r"[\u064b-\u0652\u0670]")
 
@@ -27,6 +31,7 @@ def _place_hamza(w):
 
 def respell_word(tok):
     base = DIA.sub("", tok)
+    if base in VOCAL: return VOCAL[base]
     if not re.search("[قثذظ]", base): return tok
     r = WORDS.get(base) or _default(base)
     return _place_hamza(r)

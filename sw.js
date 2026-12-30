@@ -1,5 +1,5 @@
 /* Arabic Learn v19 — network-first shell; progress lives in localStorage + cloud sync (not SW caches) */
-const CACHE_NAME = "arabic-learn-v36";
+const CACHE_NAME = "arabic-learn-v37";
 const APP_SHELL = [
   "./css/extras.css",
   "./data/stories.js",
@@ -14,6 +14,8 @@ const APP_SHELL = [
   "./js/progress.js",
   "./js/langcfg.js",
   "./js/srs.js",
+  "./js/boost.js",
+  "./data/xbank.js",
   "./js/path.js",
   "./js/practice.js",
   "./js/cloud-sync.js",

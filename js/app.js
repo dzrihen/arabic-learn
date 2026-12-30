@@ -292,6 +292,7 @@
       '<p class="sub" style="color:var(--muted);font-size:0.85rem;margin-top:6px">اللهجة الفلسطينية / ערבית פלסטינית מדוברת — לחיי יום־יום בישראל ובאזור; תרחישים מעשיים.</p></div>' +
       continueHtml +
       (window.RLPath ? RLPath.homeMenuHtml() : '<div id="home-extra-menu"></div>') +
+      (window.RLBoost ? RLBoost.homeHtml() : "") +
       '<div class="card">' +
       "<h2>ההתקדמות שלך</h2>" +
       '<p class="sub">אתה בשיעור ' +
@@ -335,6 +336,7 @@
 
     wireBackupCard();
     if (window.RLPath) RLPath.wireHome(appEl, { step: pathStep, next: next });
+    if (window.RLBoost) RLBoost.wireHome(appEl, { navigate: navigate, showNav: showNav });
 
     const tipX = qs("#tip-x");
     if (tipX) {
